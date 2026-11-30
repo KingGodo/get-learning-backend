@@ -27,8 +27,8 @@ export function errorHandler(
     const message =
       err.code === "LIMIT_FILE_SIZE"
         ? err.field === "photo" || err.field === "logo"
-          ? "Image too large. Use a JPEG, PNG, or WebP under 5 MB"
-          : "File too large. Maximum size is 10 MB"
+          ? "That photo is too large. Choose an image under 5 MB."
+          : "That file is too large. Choose a file under 10 MB."
         : err.message;
     res.status(400).json({
       success: false,

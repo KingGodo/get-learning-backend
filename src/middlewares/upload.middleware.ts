@@ -18,7 +18,12 @@ export const uploadImage = multer({
   limits: { fileSize: IMAGE_UPLOAD_MAX_BYTES },
   fileFilter: (_req, file, cb) => {
     if (!IMAGE_MIME_TYPES.has(file.mimetype)) {
-      cb(new AppError("Choose a JPEG, PNG, or WebP image", 400));
+      cb(
+        new AppError(
+          "That file type is not supported. Save the photo as JPEG, PNG, or WebP and try again.",
+          400,
+        ),
+      );
       return;
     }
     cb(null, true);

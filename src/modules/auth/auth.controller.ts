@@ -47,7 +47,10 @@ export const updateProfile = asyncHandler(async (req: Request, res: Response) =>
 
 export const uploadProfileImage = asyncHandler(async (req: Request, res: Response) => {
   if (!req.file) {
-    res.status(400).json({ success: false, message: "Choose a profile photo" });
+    res.status(400).json({
+      success: false,
+      message: "Choose a profile photo first, then try again.",
+    });
     return;
   }
   const data = await authService.setProfileImage(req.user!.userId, req.file);
