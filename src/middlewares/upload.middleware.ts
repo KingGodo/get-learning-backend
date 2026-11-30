@@ -11,9 +11,11 @@ const storage = multer.memoryStorage();
 
 const IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
+export const IMAGE_UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
+
 export const uploadImage = multer({
   storage,
-  limits: { fileSize: 2 * 1024 * 1024 },
+  limits: { fileSize: IMAGE_UPLOAD_MAX_BYTES },
   fileFilter: (_req, file, cb) => {
     if (!IMAGE_MIME_TYPES.has(file.mimetype)) {
       cb(new AppError("Choose a JPEG, PNG, or WebP image", 400));

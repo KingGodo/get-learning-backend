@@ -26,7 +26,9 @@ export function errorHandler(
   if (err instanceof multer.MulterError) {
     const message =
       err.code === "LIMIT_FILE_SIZE"
-        ? "File too large. Maximum size is 10MB"
+        ? err.field === "photo" || err.field === "logo"
+          ? "Image too large. Use a JPEG, PNG, or WebP under 5 MB"
+          : "File too large. Maximum size is 10 MB"
         : err.message;
     res.status(400).json({
       success: false,
